@@ -15,7 +15,7 @@
       "event_kind": 7169
     }
   ],
-  "source_sha256": "666d78eba6a4eb9543b08f095cb9140dc6221f35ad6d9554cc0984774ac5a768",
+  "source_sha256": "2df4c2b6aceeb0b95542e34bb33570aa34a1c6714dc58a3726b83a6f91781c25",
   "owned_files": [
     "src/modules/workspace/module.yaml",
     "src/modules/workspace/cli_workspace_serve.c",
@@ -29,7 +29,7 @@
     "src/modules/workspace/workspace_runner_registry.c",
     "src/modules/workspace/workspace_scope.c",
     "src/modules/workspace/workspace_turn.c",
-    "src/modules/workspace/workspace.h",
+    "src/modules/workspace/module_adapter.c",
     "src/modules/workspace/workspace_handle.h",
     "src/modules/workspace/workspace_manifest.h",
     "src/modules/workspace/workspace_mirror.h",
@@ -40,6 +40,8 @@
     "src/modules/workspace/workspace_runner_registry.h",
     "src/modules/workspace/workspace_scope.h",
     "src/modules/workspace/workspace_turn.h",
+    "src/modules/workspace/include/aimee/workspace/module_api.h",
+    "src/modules/workspace/include/aimee/workspace/workspace.h",
     "src/tests/test_workspace.c",
     "src/tests/test_workspace_handle.c",
     "src/tests/test_workspace_manifest.c",
