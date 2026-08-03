@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "module": "workspace",
+  "classification": "required",
+  "execution": "process",
+  "placements": [
+    "server"
+  ],
+  "principal_class": 1,
+  "principal_ref": 12,
+  "stages": [
+    {
+      "id": 1,
+      "name": "workspace-access",
+      "event_kind": 7169
+    }
+  ],
+  "source_sha256": "666d78eba6a4eb9543b08f095cb9140dc6221f35ad6d9554cc0984774ac5a768",
+  "owned_files": [
+    "src/modules/workspace/module.yaml",
+    "src/modules/workspace/cli_workspace_serve.c",
+    "src/modules/workspace/workspace.c",
+    "src/modules/workspace/workspace_handle.c",
+    "src/modules/workspace/workspace_manifest.c",
+    "src/modules/workspace/workspace_mirror.c",
+    "src/modules/workspace/workspace_provider_container.c",
+    "src/modules/workspace/workspace_provider_detached.c",
+    "src/modules/workspace/workspace_runner_queue.c",
+    "src/modules/workspace/workspace_runner_registry.c",
+    "src/modules/workspace/workspace_scope.c",
+    "src/modules/workspace/workspace_turn.c",
+    "src/modules/workspace/workspace.h",
+    "src/modules/workspace/workspace_handle.h",
+    "src/modules/workspace/workspace_manifest.h",
+    "src/modules/workspace/workspace_mirror.h",
+    "src/modules/workspace/workspace_provider.h",
+    "src/modules/workspace/workspace_provider_container.h",
+    "src/modules/workspace/workspace_provider_detached.h",
+    "src/modules/workspace/workspace_runner_queue.h",
+    "src/modules/workspace/workspace_runner_registry.h",
+    "src/modules/workspace/workspace_scope.h",
+    "src/modules/workspace/workspace_turn.h",
+    "src/tests/test_workspace.c",
+    "src/tests/test_workspace_handle.c",
+    "src/tests/test_workspace_manifest.c",
+    "src/tests/test_workspace_mirror.c",
+    "src/tests/test_workspace_provider.c",
+    "src/tests/test_workspace_provider_container.c",
+    "src/tests/test_workspace_provider_detached.c",
+    "src/tests/test_workspace_runner_queue.c",
+    "src/tests/test_workspace_runner_registry.c",
+    "src/tests/test_workspace_scope.c",
+    "src/tests/test_workspace_turn.c",
+    "docs/modules/workspace.md"
+  ]
+}
