@@ -1,7 +1,7 @@
 /* test_workspace_provider.c: the `shared` resource provider must be a faithful,
  * byte-for-byte stand-in for direct filesystem access (the workspace-resource-
  * plane Phase-1 parity contract). */
-#include "workspace_provider.h"
+#include "modules/workspace/workspace_provider.h"
 
 #include <assert.h>
 #include <glob.h>
@@ -10,6 +10,8 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include "platform_test_util.h" /* platform_tmpdir: honour TMPDIR, do not leak into /tmp */
+#include "util.h"               /* SAFE_EXEC_TIMEOUT */
 
 /* run_cmd cwd control (util.c): exec_shell honors this thread-local, mirroring
  * how the mcp_git tools set their working directory before shelling out. */
@@ -19,7 +21,7 @@ static char g_tmp[256];
 
 static void make_tmpdir(void)
 {
-   snprintf(g_tmp, sizeof(g_tmp), "/tmp/ws_provider_test.XXXXXX");
+   snprintf(g_tmp, sizeof(g_tmp), "%s/ws_provider_test.XXXXXX", platform_tmpdir());
    char *d = mkdtemp(g_tmp);
    assert(d != NULL);
 }
@@ -224,6 +226,14 @@ int main(void)
       assert(rc == 0);
       /* match on the unique mkdtemp basename token (robust to a /tmp symlink) */
       assert(out && strstr(out, "ws_provider_test.") != NULL);
+      free(out);
+
+      /* Bounded callers (notably aimee git) must not fall back to the shared
+       * provider's historical unbounded run_cmd path. */
+      assert(ws->exec_shell_timeout != NULL);
+      rc = 0;
+      out = ws->exec_shell_timeout(ws, "sleep 2", 20, &rc);
+      assert(rc == SAFE_EXEC_TIMEOUT);
       free(out);
    }
 

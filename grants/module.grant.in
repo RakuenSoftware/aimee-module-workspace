@@ -6,4 +6,4 @@ executable=@CMAKE_INSTALL_FULL_BINDIR@/aimee-module-workspace
 publish=
 subscribe=
 request=
-serve=7169
+serve=7169,7170,7171
